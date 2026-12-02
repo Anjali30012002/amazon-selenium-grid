@@ -4,7 +4,7 @@ pipeline {
         stage('Start Selenium Grid') {
             steps {
                 sh 'docker compose up -d'
-                sh 'sleep 10'
+                sh 'sleep 25'
             }
         }
         stage('Run Cross-Browser Tests') {
