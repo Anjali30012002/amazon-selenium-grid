@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "https://testng.org">
+<suite name="AmazonCrossBrowserSuite" parallel="tests" thread-count="3">
+    <test name="ChromeTest">
+        <parameter name="browser" value="chrome"/>
+        <classes><class name="com.example.AmazonGridTest"/></classes>
+    </test>
+    <test name="FirefoxTest">
+        <parameter name="browser" value="firefox"/>
+        <classes><class name="com.example.AmazonGridTest"/></classes>
+    </test>
+    <test name="EdgeTest">
+        <parameter name="browser" value="edge"/>
+        <classes><class name="com.example.AmazonGridTest"/></classes>
+    </test>
+</suite>
