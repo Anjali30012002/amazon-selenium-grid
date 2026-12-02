@@ -5,6 +5,8 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.*;
 import java.net.MalformedURLException;
@@ -24,7 +26,7 @@ public class AmazonGridTest {
             case "edge": driver.set(new RemoteWebDriver(gridUrl, new EdgeOptions())); break;
             default: throw new IllegalArgumentException("Unsupported browser: " + browser);
         }
-        driver.get().manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        driver.get().manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
         driver.get().manage().window().maximize();
     }
 
@@ -32,10 +34,13 @@ public class AmazonGridTest {
     @Parameters("browser")
     public void testAmazonSearch(String browser) {
         WebDriver webDriver = driver.get();
+        WebDriverWait wait = new WebDriverWait(webDriver, Duration.ofSeconds(15));
         webDriver.get("https://amazon.in");
         System.out.println("[" + browser.toUpperCase() + "] Home Title: " + webDriver.getTitle());
-        WebElement searchBox = webDriver.findElement(By.id("twotabsearchtextbox"));
-        searchBox.sendKeys("Wireless Mechanical Keyboard" + Keys.ENTER);
+        WebElement searchBox = wait.until(ExpectedConditions.elementToBeClickable(By.id("twotabsearchtextbox")));
+        searchBox.sendKeys("Wireless Mechanical Keyboard");
+        searchBox.submit();
+        wait.until(ExpectedConditions.titleContains("Wireless Mechanical Keyboard"));
         String searchTitle = webDriver.getTitle();
         System.out.println("[" + browser.toUpperCase() + "] Search Title: " + searchTitle);
         Assert.assertTrue(searchTitle.contains("Wireless Mechanical Keyboard"));
