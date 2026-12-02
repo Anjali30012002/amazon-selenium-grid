@@ -17,7 +17,7 @@ public class AmazonGridTest {
     @BeforeMethod
     @Parameters("browser")
     public void setUp(String browser) throws MalformedURLException {
-        URL gridUrl = new URL("http://host.docker.internal:4444/wd/hub");
+        URL gridUrl = new URL("http://127.0.0.1:4444");
         switch (browser.toLowerCase()) {
             case "chrome": driver.set(new RemoteWebDriver(gridUrl, new ChromeOptions())); break;
             case "firefox": driver.set(new RemoteWebDriver(gridUrl, new FirefoxOptions())); break;
